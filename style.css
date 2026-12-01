@@ -162,15 +162,29 @@ footer { border-top: 1px solid var(--terracotta); padding: clamp(8px, 1vh, 16px)
     footer { padding-block: 3px; }
 }
 
-/* Narrow iPad multitasking windows can scroll without clipping links. */
-@media (max-width: 620px) {
-    :root { --gutter: 16px; --gap: 8px; }
+/* Keep the six kiosk rows paired in narrow iPad windows. */
+@media (max-width: 620px), (max-width: 740px) and (max-height: 740px) {
+    :root { --gutter: clamp(8px, 2vw, 14px); --gap: 6px; }
     .brand { font-size: 1.3rem; }
-    .brand img { width: 44px; }
-    .hero-inner { min-height: 118px; }
-    h1 { max-width: 62%; font-size: clamp(1.65rem, 6.5vw, 2rem); }
+    .brand img { width: 40px; }
+    .hero-inner { min-height: clamp(78px, 15vh, 118px); padding-block: 6px; }
+    h1 { max-width: 60%; font-size: clamp(1.4rem, 4.9vw, 2rem); }
     .hero-photo { width: 40%; }
-    .link-grid { grid-template-columns: 1fr; }
-    .action { min-height: 52px; }
-    .directory { gap: 18px; }
+    .directory { gap: 10px; padding-block: 9px; }
+    h2 { font-size: clamp(1.25rem, 4vw, 1.55rem); margin-bottom: 6px; }
+    .membership h2 { font-size: clamp(1.13rem, 3.5vw, 1.35rem); }
+    .link-grid { grid-auto-rows: auto; column-gap: var(--gap); }
+    .action { min-height: 48px; gap: clamp(4px, 1vw, 7px); padding: 4px clamp(5px, 1.2vw, 8px); font-size: clamp(.875rem, 2.8vw, 1.05rem); line-height: 1.15; }
+    .icon { width: clamp(23px, 5.8vw, 32px); }
+    .action::after { width: .36em; height: .36em; margin-inline-end: 1px; }
+    .membership .action { min-height: 48px; }
+    footer { padding-block: 5px; }
+}
+
+@media (max-width: 420px) and (max-height: 640px) {
+    .brand { padding-block: 3px; }
+    .brand img { width: 32px; }
+    .hero-inner { min-height: 64px; padding-block: 4px; }
+    .directory { gap: 7px; padding-block: 6px; }
+    footer { padding-block: 3px; }
 }
