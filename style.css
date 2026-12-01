@@ -1,9 +1,9 @@
 :root {
     color-scheme: light;
-    --paper: #fcf8f1;
-    --navy: #263453;
-    --ink: #202a40;
-    --terracotta: #c55b40;
+    --paper: #f7f6f2;
+    --navy: #293f50;
+    --ink: #283239;
+    --terracotta: #b38170;
     --gutter: clamp(18px, 4vw, 60px);
     --gap: clamp(7px, 1vh, 14px);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -23,7 +23,7 @@ body {
 }
 .wrap { width: min(calc(100% - 2 * var(--gutter)), 1240px); margin-inline: auto; }
 h1, h2, .brand { font-family: Georgia, "Times New Roman", serif; }
-.masthead { border-bottom: 3px solid var(--terracotta); }
+.masthead { border-bottom: 2px solid var(--terracotta); }
 .brand {
     display: flex;
     align-items: center;
@@ -40,7 +40,7 @@ main { flex: 1; display: flex; flex-direction: column; }
     position: relative;
     isolation: isolate;
     color: #fffdf7;
-    background: linear-gradient(112deg, #273e76, #614578 53%, #614578);
+    background: var(--navy);
 }
 .hero-photo {
     position: absolute;
@@ -64,7 +64,7 @@ h1 {
     line-height: 1.04;
     letter-spacing: -.036em;
 }
-h1 > span:first-child { display: block; color: #ffe0a2; }
+h1 > span:first-child { display: block; color: #e7ded0; }
 h1 .district-name { display: inline-block; }
 .directory {
     flex: 1;
@@ -93,19 +93,17 @@ h2 {
 .services .link-grid { flex: 1; }
 .link-grid li { display: flex; min-width: 0; }
 .action {
-    --surface: #dceaff;
-    --accent: #2f5996;
-    --edge: #9ebada;
+    --icon-ink: #425c70;
+    --icon-fill: #e8edf0;
     display: flex;
     align-items: center;
     gap: clamp(9px, 1.5vw, 18px);
     width: 100%;
     min-height: 54px;
     padding: clamp(7px, 1vh, 14px) clamp(11px, 1.5vw, 22px);
-    border: 1px solid var(--edge);
-    border-inline-start: 4px solid var(--accent);
+    border: 1px solid #d7dad6;
     border-radius: 10px;
-    background: var(--surface);
+    background: #fff;
     color: var(--ink);
     font-size: clamp(1.06rem, 2.45vw, 1.45rem);
     font-weight: 650;
@@ -119,7 +117,7 @@ h2 {
     height: .48em;
     margin-inline: auto 3px;
     flex: none;
-    border: solid var(--accent);
+    border: solid #69757b;
     border-width: 2px 2px 0 0;
     transform: rotate(45deg);
 }
@@ -129,38 +127,25 @@ h2 {
     place-items: center;
     width: clamp(32px, 4.7vw, 54px);
     aspect-ratio: 1;
-    background: var(--accent);
+    background: var(--icon-fill);
     border-radius: 8px;
-    color: #fff;
+    color: var(--icon-ink);
 }
-.action--gold {
-    --surface: #ffe9b8;
-    --accent: #85501b;
-    --edge: #d4ad68;
-}
-.action--violet {
-    --surface: #e9dcf7;
-    --accent: #654988;
-    --edge: #bba2cf;
-}
-.action--clay {
-    --surface: #ffdbcd;
-    --accent: #a54638;
-    --edge: #dba197;
+.action--clay, .membership .action {
+    --icon-ink: #885c4d;
+    --icon-fill: #f3e9e3;
 }
 .icon svg { width: 65%; height: 65%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .membership .action {
-    --surface: #ffce68;
-    --accent: #764814;
-    --edge: #be8b3a;
+    background: #f6f1eb;
     min-height: clamp(52px, 6vh, 78px);
 }
 .action:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 @media (hover: hover) {
-    .action:hover { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .action:hover { border-color: var(--icon-ink); box-shadow: inset 0 0 0 1px var(--icon-ink); }
 }
 .action:active { filter: brightness(.94); }
-footer { border-top: 1px solid var(--terracotta); padding: clamp(8px, 1vh, 16px) 0; text-align: center; font-size: .8rem; line-height: 1.35; }
+footer { border-top: 1px solid #d7dad6; padding: clamp(8px, 1vh, 16px) 0; text-align: center; font-size: .8rem; line-height: 1.35; }
 
 /* Reserve more of a short landscape screen for the touch targets. */
 @media (orientation: landscape) {
