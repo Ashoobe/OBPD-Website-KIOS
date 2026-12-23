@@ -127,14 +127,23 @@ h2 {
 .action--gold .icon { background: #fae8b0; color: #70500b; }
 .action--clay .icon { background: #f6dece; color: #803d25; }
 .action--violet .icon { background: #eee4f1; color: #60436b; }
+.action--pink { background: #ff91c4; border-color: #bc2867; color: #470e2c; }
+.action--pink .icon { background: #ffe5f2; color: #99104f; }
+.action--red { background: #c62230; border-color: #a11320; color: #fff; }
+.action--red .icon { background: #ffeded; color: #ac1724; }
+.action--pink::after, .action--red::after { border-color: currentColor; }
 .icon svg { width: 65%; height: 65%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .membership .action { background: #ffd079; border-color: #c58e3e; min-height: clamp(52px, 6vh, 78px); }
 .action:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
 @media (hover: hover) {
     .action:hover { background: #edf2e6; border-color: var(--forest); }
+    .action--pink:hover { background: #ff79b6; border-color: #951c50; }
+    .action--red:hover { background: #b01826; border-color: #8c101c; }
     .membership .action:hover { background: #f6c061; }
 }
 .action:active { background: #dce6cf; }
+.action--pink:active { background: #fa68a9; }
+.action--red:active { background: #96121e; }
 .membership .action:active { background: #eab052; }
 footer { border-top: 1px solid var(--terracotta); padding: clamp(8px, 1vh, 16px) 0; text-align: center; font-size: .8rem; line-height: 1.35; }
 
